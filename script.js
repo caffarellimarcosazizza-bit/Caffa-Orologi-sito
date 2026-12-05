@@ -6,6 +6,7 @@ const PRODUCTS = [
     title: 'Omega Speedmaster 38 Co-Axial Chronometer Chronograph',
     ref: '324.30.38.50.01.001 • Listino 5.600 €',
     price: 3500,
+    reserved: true,
     badge: 'OFFERTA DA NON PERDERE • FULL SET',
     badgeHot: true,
     condition: 'Full Set • Scatola & Card Ufficiali Omega',
@@ -488,6 +489,7 @@ function renderCatalog() {
           `
               : renderWatchSVG(p, 165)
           }
+          ${p.reserved ? '<div class="reserved-stamp-overlay" aria-label="Orologio Prenotato"><span>PRENOTATO</span></div>' : ''}
         </div>
         <div class="product-body">
           <span class="product-brand">${p.brand}</span>
@@ -653,6 +655,7 @@ function openProductModal(productId) {
             </div>
             <button type="button" class="modal-gallery-nav next" data-gallery-nav="1" aria-label="Foto successiva">›</button>
             <span class="modal-photo-counter" id="modalPhotoCounter">1 / ${product.images.length}</span>
+            ${product.reserved ? '<div class="reserved-stamp-overlay" aria-label="Orologio Prenotato"><span>PRENOTATO</span></div>' : ''}
           </div>
           <p class="modal-photo-caption" id="modalPhotoCaption">${product.images[0].caption || ''}</p>
           <div class="modal-gallery-thumbs" role="tablist" aria-label="Galleria foto reali">
