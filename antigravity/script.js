@@ -1170,7 +1170,6 @@ function renderEbayLives() {
 
             <div class="ebay-ios-notif-front">
               <div class="ebay-ios-notif-left">
-                <div class="ebay-ios-app-icon" aria-hidden="true">CO</div>
                 <div class="ebay-ios-notif-text">
                   <div class="ebay-ios-notif-meta">
                     <span class="ebay-ios-notif-app">eBay Live • A seguire</span>
