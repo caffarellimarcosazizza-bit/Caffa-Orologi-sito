@@ -990,6 +990,7 @@ const CAFFA_SB_KEY = 'sb_publishable_uP9Yv4M1rb6__MZdj8J7rg_M3kF11wQ';
 let ebayLivesState = [];
 let ebayChannelUrl = 'https://www.ebay.it/usr/caffaorologi';
 let ebayCountdownInterval = null;
+let isEbayStackExpanded = false;
 
 function escapeHtml(str) {
   return String(str || '')
@@ -1078,73 +1079,190 @@ function renderEbayLives() {
     return;
   }
 
-  container.innerHTML = `
-    <div class="ebay-live-grid">
-      ${activeAndUpcoming
-        .map((live) => {
-          const startMs = new Date(live.starts_at).getTime();
-          const endMs = startMs + (Number(live.duration_minutes) || 120) * 60000;
-          const isLiveNow = nowMs >= startMs && nowMs <= endMs;
-          const link = live.ebay_url || ebayChannelUrl;
+  const featured = activeAndUpcoming[0];
+  const queued = activeAndUpcoming.slice(1);
 
-          let diffSec = Math.max(0, Math.floor((startMs - nowMs) / 1000));
-          const days = Math.floor(diffSec / 86400);
-          diffSec %= 86400;
-          const hours = Math.floor(diffSec / 3600);
-          diffSec %= 3600;
-          const mins = Math.floor(diffSec / 60);
-          const secs = diffSec % 60;
-          const pad = (n) => String(n).padStart(2, '0');
+  const fStartMs = new Date(featured.starts_at).getTime();
+  const fEndMs = fStartMs + (Number(featured.duration_minutes) || 120) * 60000;
+  const fIsLiveNow = nowMs >= fStartMs && nowMs <= fEndMs;
+  const fLink = featured.ebay_url || ebayChannelUrl;
 
-          return `
-            <article class="ebay-live-card ${isLiveNow ? 'is-live-now' : ''}" data-live-id="${escapeHtml(live.id)}">
-              <div>
-                <div class="ebay-live-card-top">
-                  <span class="ebay-live-status-pill">
-                    <span class="ebay-live-dot" aria-hidden="true"></span>
-                    ${isLiveNow ? 'IN DIRETTA ORA' : 'PROSSIMA LIVE'}
-                  </span>
-                  <span class="ebay-live-date-chip">${escapeHtml(formatItalianLiveDate(live.starts_at))}</span>
-                </div>
-                <h3 class="ebay-live-title">${escapeHtml(live.title)}</h3>
-                ${live.notes ? `<p class="ebay-live-notes">${escapeHtml(live.notes)}</p>` : ''}
-              </div>
+  let diffSec = Math.max(0, Math.floor((fStartMs - nowMs) / 1000));
+  const days = Math.floor(diffSec / 86400);
+  diffSec %= 86400;
+  const hours = Math.floor(diffSec / 3600);
+  diffSec %= 3600;
+  const mins = Math.floor(diffSec / 60);
+  const secs = diffSec % 60;
+  const pad = (n) => String(n).padStart(2, '0');
 
-              ${
-                isLiveNow
-                  ? `<div class="ebay-live-now-banner">Siamo in diretta proprio adesso su eBay Live — entra per vedere gli orologi dal vivo!</div>`
-                  : `
-                <div class="ebay-live-countdown" data-countdown-start="${startMs}" data-countdown-end="${endMs}">
-                  <div class="ebay-live-cd-box"><strong data-cd="d">${pad(days)}</strong><span>Giorni</span></div>
-                  <div class="ebay-live-cd-box"><strong data-cd="h">${pad(hours)}</strong><span>Ore</span></div>
-                  <div class="ebay-live-cd-box"><strong data-cd="m">${pad(mins)}</strong><span>Min</span></div>
-                  <div class="ebay-live-cd-box"><strong data-cd="s">${pad(secs)}</strong><span>Sec</span></div>
-                </div>
-              `
-              }
+  const featuredHtml = `
+    <article class="ebay-live-card ebay-live-card--featured ${fIsLiveNow ? 'is-live-now' : ''}" data-live-id="${escapeHtml(featured.id)}">
+      <div>
+        <div class="ebay-live-card-top">
+          <span class="ebay-live-status-pill">
+            <span class="ebay-live-dot" aria-hidden="true"></span>
+            ${fIsLiveNow ? 'IN DIRETTA ORA' : 'PROSSIMA LIVE'}
+          </span>
+          <span class="ebay-live-date-chip">${escapeHtml(formatItalianLiveDate(featured.starts_at))}</span>
+        </div>
+        <h3 class="ebay-live-title">${escapeHtml(featured.title)}</h3>
+        ${featured.notes ? `<p class="ebay-live-notes">${escapeHtml(featured.notes)}</p>` : ''}
+      </div>
 
-              <div class="ebay-live-actions">
-                <a href="${escapeHtml(link)}" target="_blank" rel="noopener" class="ebay-live-btn-primary">
-                  ${isLiveNow ? 'Entra ora nella Live su eBay →' : 'Apri su eBay Live ↗'}
-                </a>
-                ${
-                  isLiveNow
-                    ? ''
-                    : `<button type="button" class="ebay-live-btn-cal" data-download-ics="${escapeHtml(live.id)}">📅 Promemoria</button>`
-                }
-              </div>
-            </article>
-          `;
-        })
-        .join('')}
-    </div>
+      ${
+        fIsLiveNow
+          ? `<div class="ebay-live-now-banner">Siamo in diretta proprio adesso su eBay Live — entra per vedere gli orologi dal vivo!</div>`
+          : `
+        <div class="ebay-live-countdown" data-countdown-start="${fStartMs}" data-countdown-end="${fEndMs}">
+          <div class="ebay-live-cd-box"><strong data-cd="d">${pad(days)}</strong><span>Giorni</span></div>
+          <div class="ebay-live-cd-box"><strong data-cd="h">${pad(hours)}</strong><span>Ore</span></div>
+          <div class="ebay-live-cd-box"><strong data-cd="m">${pad(mins)}</strong><span>Min</span></div>
+          <div class="ebay-live-cd-box"><strong data-cd="s">${pad(secs)}</strong><span>Sec</span></div>
+        </div>
+      `
+      }
+
+      <div class="ebay-live-actions">
+        <a href="${escapeHtml(fLink)}" target="_blank" rel="noopener" class="ebay-live-btn-primary">
+          ${fIsLiveNow ? 'Entra ora nella Live su eBay →' : 'Apri su eBay Live ↗'}
+        </a>
+        ${
+          fIsLiveNow
+            ? ''
+            : `<button type="button" class="ebay-live-btn-cal" data-download-ics="${escapeHtml(featured.id)}">📅 Promemoria</button>`
+        }
+      </div>
+    </article>
   `;
 
+  let stackHtml = '';
+  if (queued.length > 0) {
+    const nextQueued = queued[0];
+    const remainingOthers = queued.length - 1;
+    const countLabel =
+      queued.length === 1
+        ? '1 in coda'
+        : `+${remainingOthers} altr${remainingOthers === 1 ? 'a' : 'e'}`;
+
+    if (!isEbayStackExpanded) {
+      stackHtml = `
+        <div class="ebay-stack-section">
+          <div class="ebay-stack-topbar">
+            <span class="ebay-stack-label">Successive in programma (${queued.length})</span>
+            <button type="button" class="ebay-stack-toggle-btn" data-toggle-ebay-stack>
+              Espandi tutte ↓
+            </button>
+          </div>
+
+          <div
+            class="ebay-ios-stack ${queued.length >= 2 ? 'has-three' : ''}"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-label="Apri la raccolta delle prossime dirette eBay Live"
+            data-toggle-ebay-stack
+          >
+            ${queued.length >= 2 ? '<div class="ebay-ios-stack-ghost ebay-ios-stack-ghost--2" aria-hidden="true"></div>' : ''}
+            <div class="ebay-ios-stack-ghost ebay-ios-stack-ghost--1" aria-hidden="true"></div>
+
+            <div class="ebay-ios-notif-front">
+              <div class="ebay-ios-notif-left">
+                <div class="ebay-ios-app-icon" aria-hidden="true">CO</div>
+                <div class="ebay-ios-notif-text">
+                  <div class="ebay-ios-notif-meta">
+                    <span class="ebay-ios-notif-app">eBay Live • A seguire</span>
+                    <span class="ebay-ios-notif-time">${escapeHtml(formatItalianLiveDate(nextQueued.starts_at))}</span>
+                  </div>
+                  <div class="ebay-ios-notif-title">${escapeHtml(nextQueued.title)}</div>
+                  <div class="ebay-ios-notif-sub">
+                    ${
+                      nextQueued.notes
+                        ? escapeHtml(nextQueued.notes)
+                        : queued.length > 1
+                        ? `Tocca per aprire tutte le ${queued.length} dirette in programma`
+                        : 'Tocca per vedere dettagli, link e promemoria'
+                    }
+                  </div>
+                </div>
+              </div>
+              <div class="ebay-ios-notif-right">
+                <span class="ebay-ios-stack-count">${countLabel}</span>
+                <span class="ebay-ios-chevron" aria-hidden="true">▾</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      stackHtml = `
+        <div class="ebay-stack-section">
+          <div class="ebay-stack-topbar">
+            <span class="ebay-stack-label">Successive in programma (${queued.length})</span>
+            <button type="button" class="ebay-stack-toggle-btn" data-toggle-ebay-stack>
+              Riduci a raccolta ↑
+            </button>
+          </div>
+
+          <div class="ebay-ios-expanded-list">
+            ${queued
+              .map((live, idx) => {
+                const link = live.ebay_url || ebayChannelUrl;
+                return `
+                  <article class="ebay-ios-expanded-item" data-live-id="${escapeHtml(live.id)}">
+                    <div class="ebay-ios-expanded-main">
+                      <div class="ebay-ios-app-icon" aria-hidden="true">${idx + 2}°</div>
+                      <div class="ebay-ios-notif-text">
+                        <div class="ebay-ios-notif-meta">
+                          <span class="ebay-ios-notif-app">eBay Live</span>
+                          <span class="ebay-ios-notif-time">${escapeHtml(formatItalianLiveDate(live.starts_at))}</span>
+                        </div>
+                        <h4 class="ebay-ios-expanded-title">${escapeHtml(live.title)}</h4>
+                        ${live.notes ? `<p class="ebay-ios-expanded-notes">${escapeHtml(live.notes)}</p>` : ''}
+                      </div>
+                    </div>
+                    <div class="ebay-ios-expanded-actions">
+                      <a href="${escapeHtml(link)}" target="_blank" rel="noopener" class="ebay-ios-mini-cta">
+                        Apri su eBay ↗
+                      </a>
+                      <button type="button" class="ebay-ios-mini-cal" data-download-ics="${escapeHtml(live.id)}">
+                        📅 Promemoria
+                      </button>
+                    </div>
+                  </article>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  container.innerHTML = `<div class="ebay-live-layout">${featuredHtml}${stackHtml}</div>`;
+
   container.querySelectorAll('[data-download-ics]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
       const target = ebayLivesState.find((l) => l.id === btn.dataset.downloadIcs);
       if (target) downloadLiveIcs(target);
     });
+  });
+
+  container.querySelectorAll('[data-toggle-ebay-stack]').forEach((el) => {
+    const toggle = () => {
+      isEbayStackExpanded = !isEbayStackExpanded;
+      renderEbayLives();
+    };
+    el.addEventListener('click', toggle);
+    if (el.getAttribute('role') === 'button') {
+      el.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          toggle();
+        }
+      });
+    }
   });
 }
 
