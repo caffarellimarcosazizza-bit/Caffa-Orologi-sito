@@ -209,43 +209,6 @@ const PRODUCTS = [
     }
   },
   {
-    id: 'tissot-prx-powermatic',
-    brand: 'Tissot',
-    title: 'Tissot PRX Powermatic 80 – Quadrante Nero Waffle',
-    ref: 'T137.407.17.051.00 • Swiss Made',
-    price: 429.99,
-    badge: 'FOTO REALI • SWISS AUTOMATIC',
-    badgeHot: true,
-    condition: 'Full Set • Scatola, Garanzia & Tag',
-    movement: 'Automatico Powermatic 80 (80h)',
-    diameter: '40 mm',
-    caseMaterial: 'Acciaio 316L • Zaffiro Antiriflesso',
-    strap: 'Cinturino Integrato in Caucciù Nero Originale Tissot',
-    description:
-      'Il celebre design anni ’70 firmato Tissot con cassa tonneau sottile in acciaio 316L, quadrante nero con motivo tapisserie Waffle, fondello a vista sul movimento automatico Powermatic 80 (80 ore di riserva di carica), cinturino integrato in caucciù testurizzato a sgancio rapido e corredo completo Full Set.',
-    images: [
-      { src: 'images/tissot-prx/prx-1.jpg', caption: 'Vista frontale – Quadrante nero Waffle, cinturino integrato e corredo Tissot' },
-      { src: 'images/tissot-prx/prx-9.jpg', caption: 'Full Set completo – Cofanetto Tissot, controscatola, card di garanzia, libretto e tag' },
-      { src: 'images/tissot-prx/prx-2.jpg', caption: 'Macro quadrante – Motivo tapisserie Waffle nero, indici applicati e datario a ore 3' },
-      { src: 'images/tissot-prx/prx-4.jpg', caption: 'Dettaglio ravvicinato cassa tonneau satinata e lunetta lucida' },
-      { src: 'images/tissot-prx/prx-3.jpg', caption: 'Angolazione 3/4 – Riflessi del vetro zaffiro e lavorazione del quadrante' },
-      { src: 'images/tissot-prx/prx-7.jpg', caption: 'Fondello a vista in vetro zaffiro – Movimento automatico Tissot Powermatic 80 (23 Jewels)' },
-      { src: 'images/tissot-prx/prx-5.jpg', caption: 'Profilo laterale cassa con corona zigrinata firmata T' },
-      { src: 'images/tissot-prx/prx-6.jpg', caption: 'Cinturino in caucciù testurizzato nero con fibbia ad ardiglione firmata TISSOT' },
-      { src: 'images/tissot-prx/prx-8.jpg', caption: 'Card di garanzia ufficiale Tissot e cartellino referenza T137.407.17.051.00' }
-    ],
-    theme: {
-      caseColor: '#d9dde4',
-      bezelColor: '#c8cdd6',
-      dialColor: '#16181d',
-      subdialColor: '#1f2229',
-      textColor: '#f1f4f9',
-      strapColor: '#1c1e24',
-      accentColor: '#d8dee9',
-      moonphase: false
-    }
-  },
-  {
     id: 'seiko-sarb-spirit',
     brand: 'Seiko',
     title: 'Seiko Spirit / SARB033 Automatic JDM – Black Dial',
