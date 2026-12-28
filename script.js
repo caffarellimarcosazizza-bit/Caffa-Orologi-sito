@@ -7,6 +7,7 @@ const PRODUCTS = [
     ref: '324.30.38.50.01.001 • Listino 5.600 €',
     price: 3500,
     reserved: true,
+    heroOnly: true,
     badge: 'OFFERTA DA NON PERDERE • FULL SET',
     badgeHot: true,
     condition: 'Full Set • Scatola & Card Ufficiali Omega',
@@ -401,6 +402,7 @@ function formatPrice(eur) {
 
 function getFilteredProducts() {
   let list = PRODUCTS.filter((p) => {
+    if (p.heroOnly) return false;
     const matchesBrand = activeBrandFilter === 'all' || p.brand === activeBrandFilter;
     const q = activeSearchQuery.trim().toLowerCase();
     const matchesQuery =
