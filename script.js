@@ -976,4 +976,253 @@ document.addEventListener('DOMContentLoaded', () => {
     );
     window.open(`https://wa.me/393505894053?text=${waMsg}`, '_blank');
   });
+
+  // Inizializza calendario dinamico eBay Live
+  initEbayLiveSchedule();
 });
+
+// ============================================================================
+// eBay Live Schedule (sincronizzato in tempo reale da Supabase)
+// ============================================================================
+const CAFFA_SB_URL = 'https://vrjlyqhxjswxpqwhlibf.supabase.co';
+const CAFFA_SB_KEY = 'sb_publishable_uP9Yv4M1rb6__MZdj8J7rg_M3kF11wQ';
+
+let ebayLivesState = [];
+let ebayChannelUrl = 'https://www.ebay.it/usr/caffaorologi';
+let ebayCountdownInterval = null;
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatItalianLiveDate(isoString) {
+  const d = new Date(isoString);
+  const weekday = new Intl.DateTimeFormat('it-IT', { weekday: 'long' }).format(d);
+  const datePart = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long' }).format(d);
+  const timePart = new Intl.DateTimeFormat('it-IT', { hour: '2-digit', minute: '2-digit' }).format(d);
+  const capWeekday = weekday.charAt(0).toUpperCase() + weekday.slice(1);
+  return `${capWeekday} ${datePart} • Ore ${timePart}`;
+}
+
+function downloadLiveIcs(live) {
+  const start = new Date(live.starts_at);
+  const end = new Date(start.getTime() + (live.duration_minutes || 120) * 60000);
+  const fmt = (dt) => dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+  const link = live.ebay_url || ebayChannelUrl;
+  const desc = (live.notes ? live.notes + '\\n\\n' : '') + 'Partecipa su eBay Live: ' + link;
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Caffa Orologi//eBay Live//IT',
+    'BEGIN:VEVENT',
+    `UID:${live.id}@caffaorologi.com`,
+    `DTSTAMP:${fmt(new Date())}`,
+    `DTSTART:${fmt(start)}`,
+    `DTEND:${fmt(end)}`,
+    `SUMMARY:Caffa Orologi — ${live.title}`,
+    `DESCRIPTION:${desc.replace(/\r?\n/g, '\\n')}`,
+    `URL:${link}`,
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `caffa-orologi-ebay-live.ics`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function renderEbayLives() {
+  const container = document.getElementById('ebayLiveContainer');
+  const channelBtn = document.getElementById('ebayChannelLinkBtn');
+  if (!container) return;
+
+  if (channelBtn && ebayChannelUrl) {
+    channelBtn.href = ebayChannelUrl;
+  }
+
+  const nowMs = Date.now();
+  const activeAndUpcoming = ebayLivesState.filter((live) => {
+    const startMs = new Date(live.starts_at).getTime();
+    const endMs = startMs + (Number(live.duration_minutes) || 120) * 60000;
+    return endMs > nowMs;
+  });
+
+  if (activeAndUpcoming.length === 0) {
+    container.innerHTML = `
+      <div class="ebay-live-empty">
+        <div>
+          <h3>Prossima diretta eBay Live in programmazione</h3>
+          <p>Al momento non ci sono dirette pianificate. Seguici sul nostro negozio ufficiale eBay per ricevere subito la notifica quando andiamo live, oppure scrivici su WhatsApp per sapere in anteprima il prossimo appuntamento.</p>
+        </div>
+        <div class="ebay-live-empty-actions">
+          <a href="${escapeHtml(ebayChannelUrl)}" target="_blank" rel="noopener" class="ebay-live-btn-primary">
+            Seguici su eBay Live ↗
+          </a>
+          <a href="https://wa.me/393505894053?text=Ciao%20Caffa%20Orologi!%20Quando%20sar%C3%A0%20la%20prossima%20diretta%20su%20eBay%20Live%3F" target="_blank" rel="noopener" class="ebay-live-btn-cal">
+            Avvisami su WhatsApp
+          </a>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="ebay-live-grid">
+      ${activeAndUpcoming
+        .map((live) => {
+          const startMs = new Date(live.starts_at).getTime();
+          const endMs = startMs + (Number(live.duration_minutes) || 120) * 60000;
+          const isLiveNow = nowMs >= startMs && nowMs <= endMs;
+          const link = live.ebay_url || ebayChannelUrl;
+
+          let diffSec = Math.max(0, Math.floor((startMs - nowMs) / 1000));
+          const days = Math.floor(diffSec / 86400);
+          diffSec %= 86400;
+          const hours = Math.floor(diffSec / 3600);
+          diffSec %= 3600;
+          const mins = Math.floor(diffSec / 60);
+          const secs = diffSec % 60;
+          const pad = (n) => String(n).padStart(2, '0');
+
+          return `
+            <article class="ebay-live-card ${isLiveNow ? 'is-live-now' : ''}" data-live-id="${escapeHtml(live.id)}">
+              <div>
+                <div class="ebay-live-card-top">
+                  <span class="ebay-live-status-pill">
+                    <span class="ebay-live-dot" aria-hidden="true"></span>
+                    ${isLiveNow ? 'IN DIRETTA ORA' : 'PROSSIMA LIVE'}
+                  </span>
+                  <span class="ebay-live-date-chip">${escapeHtml(formatItalianLiveDate(live.starts_at))}</span>
+                </div>
+                <h3 class="ebay-live-title">${escapeHtml(live.title)}</h3>
+                ${live.notes ? `<p class="ebay-live-notes">${escapeHtml(live.notes)}</p>` : ''}
+              </div>
+
+              ${
+                isLiveNow
+                  ? `<div class="ebay-live-now-banner">Siamo in diretta proprio adesso su eBay Live — entra per vedere gli orologi dal vivo!</div>`
+                  : `
+                <div class="ebay-live-countdown" data-countdown-start="${startMs}" data-countdown-end="${endMs}">
+                  <div class="ebay-live-cd-box"><strong data-cd="d">${pad(days)}</strong><span>Giorni</span></div>
+                  <div class="ebay-live-cd-box"><strong data-cd="h">${pad(hours)}</strong><span>Ore</span></div>
+                  <div class="ebay-live-cd-box"><strong data-cd="m">${pad(mins)}</strong><span>Min</span></div>
+                  <div class="ebay-live-cd-box"><strong data-cd="s">${pad(secs)}</strong><span>Sec</span></div>
+                </div>
+              `
+              }
+
+              <div class="ebay-live-actions">
+                <a href="${escapeHtml(link)}" target="_blank" rel="noopener" class="ebay-live-btn-primary">
+                  ${isLiveNow ? 'Entra ora nella Live su eBay →' : 'Apri su eBay Live ↗'}
+                </a>
+                ${
+                  isLiveNow
+                    ? ''
+                    : `<button type="button" class="ebay-live-btn-cal" data-download-ics="${escapeHtml(live.id)}">📅 Promemoria</button>`
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+
+  container.querySelectorAll('[data-download-ics]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = ebayLivesState.find((l) => l.id === btn.dataset.downloadIcs);
+      if (target) downloadLiveIcs(target);
+    });
+  });
+}
+
+function tickEbayCountdowns() {
+  const nowMs = Date.now();
+  let needsFullRerender = false;
+
+  document.querySelectorAll('[data-countdown-start]').forEach((el) => {
+    const startMs = Number(el.dataset.countdownStart);
+    if (nowMs >= startMs) {
+      needsFullRerender = true;
+      return;
+    }
+    let diffSec = Math.max(0, Math.floor((startMs - nowMs) / 1000));
+    const days = Math.floor(diffSec / 86400);
+    diffSec %= 86400;
+    const hours = Math.floor(diffSec / 3600);
+    diffSec %= 3600;
+    const mins = Math.floor(diffSec / 60);
+    const secs = diffSec % 60;
+    const pad = (n) => String(n).padStart(2, '0');
+
+    const dEl = el.querySelector('[data-cd="d"]');
+    const hEl = el.querySelector('[data-cd="h"]');
+    const mEl = el.querySelector('[data-cd="m"]');
+    const sEl = el.querySelector('[data-cd="s"]');
+    if (dEl) dEl.textContent = pad(days);
+    if (hEl) hEl.textContent = pad(hours);
+    if (mEl) mEl.textContent = pad(mins);
+    if (sEl) sEl.textContent = pad(secs);
+  });
+
+  // Controlla se una live in corso è terminata
+  document.querySelectorAll('.ebay-live-card.is-live-now').forEach((card) => {
+    const live = ebayLivesState.find((l) => l.id === card.dataset.liveId);
+    if (live) {
+      const endMs = new Date(live.starts_at).getTime() + (Number(live.duration_minutes) || 120) * 60000;
+      if (nowMs > endMs) needsFullRerender = true;
+    }
+  });
+
+  if (needsFullRerender) {
+    renderEbayLives();
+  }
+}
+
+async function initEbayLiveSchedule() {
+  const container = document.getElementById('ebayLiveContainer');
+  if (!container) return;
+
+  try {
+    const headers = {
+      apikey: CAFFA_SB_KEY,
+      Authorization: `Bearer ${CAFFA_SB_KEY}`
+    };
+    const [cfgRes, livesRes] = await Promise.all([
+      fetch(`${CAFFA_SB_URL}/rest/v1/caffa_ebay_config?id=eq.default&select=channel_url,channel_label`, { headers }),
+      fetch(`${CAFFA_SB_URL}/rest/v1/caffa_ebay_lives?select=id,title,starts_at,duration_minutes,ebay_url,notes&order=starts_at.asc`, { headers })
+    ]);
+
+    if (cfgRes.ok) {
+      const cfgData = await cfgRes.json();
+      if (Array.isArray(cfgData) && cfgData[0]?.channel_url) {
+        ebayChannelUrl = cfgData[0].channel_url;
+      }
+    }
+
+    if (livesRes.ok) {
+      const livesData = await livesRes.json();
+      if (Array.isArray(livesData)) {
+        ebayLivesState = livesData;
+      }
+    }
+  } catch (err) {
+    console.warn('Impossibile caricare calendario eBay Live:', err);
+  }
+
+  renderEbayLives();
+  if (ebayCountdownInterval) clearInterval(ebayCountdownInterval);
+  ebayCountdownInterval = setInterval(tickEbayCountdowns, 1000);
+}

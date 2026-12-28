@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0e1015" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Caffa Live" />
+  <title>Gestione eBay Live | Caffa Orologi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0e13;
+      --surface: #151821;
+      --surface-2: #1c202c;
+      --border: rgba(229, 201, 133, 0.22);
+      --text: #f5f5f7;
+      --muted: #9ea6b8;
+      --gold: #c69f4c;
+      --gold-light: #e7cb86;
+      --red: #ff2e43;
+      --green: #22c55e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #090b0f;
+      padding: 16px;
+    }
+
+    .wrap {
+      width: min(760px, 94%);
+      margin: 0 auto;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--red);
+      box-shadow: 0 0 12px rgba(255, 46, 67, 0.8);
+    }
+
+    .brand h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .header-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.04);
+      color: #e4e7ef;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold-light);
+      color: #fff;
+    }
+
+    main {
+      padding: 26px 0 60px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--surface-2);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(198, 159, 76, 0.18);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--gold);
+      color: #0c0e13;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: transparent;
+      color: #e4e7ef;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .alert-error {
+      background: rgba(255, 46, 67, 0.15);
+      border: 1px solid rgba(255, 46, 67, 0.45);
+      color: #ffb8c0;
+    }
+
+    .alert-ok {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #b7f5cd;
+    }
+
+    .live-item {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 12px;
+    }
+
+    .live-item.is-now {
+      border-color: rgba(255, 46, 67, 0.65);
+      background: rgba(255, 46, 67, 0.1);
+    }
+
+    .live-item.is-past {
+      opacity: 0.62;
+    }
+
+    .live-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(198, 159, 76, 0.2);
+      color: var(--gold-light);
+    }
+
+    .pill.now {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .pill.past {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+    }
+
+    .live-item h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .live-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .live-item-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f0f2f7;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover { border-color: var(--gold-light); }
+    .btn-mini.danger { color: #ff8e99; border-color: rgba(255, 46, 67, 0.35); }
+    .btn-mini.danger:hover { background: rgba(255, 46, 67, 0.18); }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 600px) {
+      .row-2 { grid-template-columns: 1fr; }
+      .card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-row">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <span>Caffa Orologi</span>
+          <h1>Gestione eBay Live</h1>
+        </div>
+      </div>
+      <div class="header-links">
+        <a href="index.html#ebay-live" class="btn-ghost">Vedi sul sito ↗</a>
+        <button type="button" id="logoutBtn" class="btn-ghost" hidden>Esci</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Schermata Login PIN -->
+    <section id="loginView" class="card" style="max-width: 420px; margin: 28px auto;">
+      <h2>Accesso Admin</h2>
+      <p class="sub">Inserisci il tuo PIN per aggiungere o modificare gli orari delle dirette eBay Live.</p>
+      <div id="loginError" class="alert alert-error" hidden></div>
+      <form id="loginForm" class="form-grid">
+        <div>
+          <label for="pinInput">PIN Admin</label>
+          <input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Inserisci PIN" required />
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn-primary">Accedi</button>
+      </form>
+    </section>
+
+    <!-- Dashboard Gestione Live -->
+    <div id="dashboardView" hidden>
+      <div id="statusToast" class="alert alert-ok" hidden></div>
+      <div id="errorToast" class="alert alert-error" hidden></div>
+
+      <!-- Form Nuova / Modifica Live -->
+      <section class="card">
+        <h2 id="formHeading">Nuova Diretta eBay Live</h2>
+        <p class="sub">Compila data, ora e link: apparirà subito su <strong>www.caffaorologi.com</strong> con conto alla rovescia automatico.</p>
+        <form id="liveForm" class="form-grid">
+          <input type="hidden" id="liveIdInput" />
+
+          <div>
+            <label for="liveTitleInput">Titolo della Live *</label>
+            <input id="liveTitleInput" type="text" required placeholder="Es. Asta Orologi &amp; MoonSwatch dal Vivo" />
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="liveStartInput">Data e Ora di inizio *</label>
+              <input id="liveStartInput" type="datetime-local" required />
+            </div>
+            <div>
+              <label for="liveDurationInput">Durata stimata</label>
+              <select id="liveDurationInput">
+                <option value="60">1 ora</option>
+                <option value="90">1 ora e 30 min</option>
+                <option value="120" selected>2 ore</option>
+                <option value="180">3 ore</option>
+                <option value="240">4 ore</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="liveUrlInput">Link diretto alla Live su eBay (opzionale)</label>
+            <input id="liveUrlInput" type="url" placeholder="https://www.ebay.it/ebaylive/..." />
+          </div>
+
+          <div>
+            <label for="liveNotesInput">Anteprima modelli / Note (opzionale)</label>
+            <textarea id="liveNotesInput" placeholder="Es. Presentazione dal vivo di Seiko Alpinist, MoonSwatch Snoopy e offerte speciali solo in diretta!"></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="saveLiveBtn" class="btn-primary" style="flex: 1;">
+              Salva e Pubblica sul Sito
+            </button>
+            <button type="button" id="cancelEditBtn" class="btn-secondary" hidden>
+              Annulla modifica
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Lista Live Programmate -->
+      <section class="card">
+        <h2>Dirette in Programma</h2>
+        <p class="sub">Le live passate si nascondono automaticamente dal sito pubblico.</p>
+        <div id="livesList">Caricamento...</div>
+      </section>
+
+      <!-- Impostazioni Link Canale eBay Live -->
+      <section class="card">
+        <h2>Link Fisso del Tuo Canale eBay Live</h2>
+        <p class="sub">Usato dal bottone principale &ldquo;Vai al Canale eBay Live&rdquo; e come link predefinito se non inserisci un link specifico nella singola diretta.</p>
+        <form id="channelForm" class="form-grid">
+          <div>
+            <label for="channelUrlInput">URL Canale / Negozio eBay Live</label>
+            <input id="channelUrlInput" type="url" required placeholder="https://www.ebay.it/usr/caffaorologi" />
+          </div>
+          <button type="submit" id="saveChannelBtn" class="btn-primary">Salva Link Canale</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const SB_URL = 'https://vrjlyqhxjswxpqwhlibf.supabase.co';
+    const SB_KEY = 'sb_publishable_uP9Yv4M1rb6__MZdj8J7rg_M3kF11wQ';
+    const PIN_STORAGE_KEY = 'caffa_live_admin_pin';
+
+    let currentPin = '';
+    let allLives = [];
+
+    function sbHeaders() {
+      return {
+        apikey: SB_KEY,
+        Authorization: 'Bearer ' + SB_KEY,
+        'Content-Type': 'application/json'
+      };
+    }
+
+    async function sbRpc(fnName, body) {
+      const res = await fetch(`${SB_URL}/rest/v1/rpc/${fnName}`, {
+        method: 'POST',
+        headers: sbHeaders(),
+        body: JSON.stringify(body)
+      });
+      const text = await res.text();
+      const data = text ? JSON.parse(text) : null;
+      if (!res.ok) {
+        throw new Error(data?.message || data?.hint || 'Errore nella richiesta');
+      }
+      return data;
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, isError = false) {
+      const okEl = document.getElementById('statusToast');
+      const errEl = document.getElementById('errorToast');
+      okEl.hidden = true;
+      errEl.hidden = true;
+      const target = isError ? errEl : okEl;
+      target.textContent = msg;
+      target.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { target.hidden = true; }, 4500);
+    }
+
+    function toLocalDatetimeInputValue(dateObj) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}T${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
+    }
+
+    function setDefaultDateTime() {
+      const d = new Date();
+      if (d.getHours() >= 21) d.setDate(d.getDate() + 1);
+      d.setHours(21, 0, 0, 0);
+      document.getElementById('liveStartInput').value = toLocalDatetimeInputValue(d);
+    }
+
+    function resetLiveForm() {
+      document.getElementById('liveIdInput').value = '';
+      document.getElementById('liveTitleInput').value = '';
+      document.getElementById('liveDurationInput').value = '120';
+      document.getElementById('liveUrlInput').value = '';
+      document.getElementById('liveNotesInput').value = '';
+      document.getElementById('formHeading').textContent = 'Nuova Diretta eBay Live';
+      document.getElementById('saveLiveBtn').textContent = 'Salva e Pubblica sul Sito';
+      document.getElementById('cancelEditBtn').hidden = true;
+      setDefaultDateTime();
+    }
+
+    function formatDisplayDate(iso) {
+      const d = new Date(iso);
+      return new Intl.DateTimeFormat('it-IT', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      }).format(d);
+    }
+
+    function renderLivesList() {
+      const listEl = document.getElementById('livesList');
+      if (!allLives.length) {
+        listEl.innerHTML = '<p class="sub" style="margin:0;">Nessuna live inserita. Aggiungi la prima qui sopra!</p>';
+        return;
+      }
+
+      const now = Date.now();
+      listEl.innerHTML = allLives
+        .map((live) => {
+          const startMs = new Date(live.starts_at).getTime();
+          const endMs = startMs + (Number(live.duration_minutes) || 120) * 60000;
+          const isNow = now >= startMs && now <= endMs;
+          const isPast = now > endMs;
+          const statusClass = isNow ? 'is-now' : isPast ? 'is-past' : '';
+          const pillHtml = isNow
+            ? '<span class="pill now">IN DIRETTA ORA</span>'
+            : isPast
+            ? '<span class="pill past">Terminata (nascosta sul sito)</span>'
+            : '<span class="pill">In programma</span>';
+
+          return `
+            <div class="live-item ${statusClass}">
+              <div class="live-item-top">
+                ${pillHtml}
+                <span style="font-size:0.8rem;color:#c8cfde;">${escapeHtml(formatDisplayDate(live.starts_at))} (${live.duration_minutes} min)</span>
+              </div>
+              <h3>${escapeHtml(live.title)}</h3>
+              <div class="live-meta">
+                ${live.notes ? escapeHtml(live.notes) + '<br>' : ''}
+                ${live.ebay_url ? `Link: <a href="${escapeHtml(live.ebay_url)}" target="_blank" rel="noopener" style="color:#e7cb86;">${escapeHtml(live.ebay_url)}</a>` : 'Link: usa il link fisso del canale eBay'}
+              </div>
+              <div class="live-item-actions">
+                <button type="button" class="btn-mini" data-edit="${escapeHtml(live.id)}">Modifica</button>
+                <button type="button" class="btn-mini" data-dup="${escapeHtml(live.id)}">Ripeti per nuova data</button>
+                <button type="button" class="btn-mini danger" data-del="${escapeHtml(live.id)}">Elimina</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      listEl.querySelectorAll('[data-edit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = allLives.find((l) => l.id === btn.dataset.edit);
+          if (!item) return;
+          document.getElementById('liveIdInput').value = item.id;
+          document.getElementById('liveTitleInput').value = item.title;
+          document.getElementById('liveStartInput').value = toLocalDatetimeInputValue(new Date(item.starts_at));
+          document.getElementById('liveDurationInput').value = String(item.duration_minutes || 120);
+          document.getElementById('liveUrlInput').value = item.ebay_url || '';
+          document.getElementById('liveNotesInput').value = item.notes || '';
+          document.getElementById('formHeading').textContent = 'Modifica Diretta eBay Live';
+          document.getElementById('saveLiveBtn').textContent = 'Aggiorna Live sul Sito';
+          document.getElementById('cancelEditBtn').hidden = false;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      listEl.querySelectorAll('[data-dup]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = allLives.find((l) => l.id === btn.dataset.dup);
+          if (!item) return;
+          document.getElementById('liveIdInput').value = '';
+          document.getElementById('liveTitleInput').value = item.title;
+          setDefaultDateTime();
+          document.getElementById('liveDurationInput').value = String(item.duration_minutes || 120);
+          document.getElementById('liveUrlInput').value = item.ebay_url || '';
+          document.getElementById('liveNotesInput').value = item.notes || '';
+          document.getElementById('formHeading').textContent = 'Nuova Diretta (Copiata)';
+          document.getElementById('saveLiveBtn').textContent = 'Pubblica Nuova Live';
+          document.getElementById('cancelEditBtn').hidden = false;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      listEl.querySelectorAll('[data-del]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Vuoi eliminare questa diretta eBay Live?')) return;
+          try {
+            await sbRpc('caffa_delete_ebay_live', { p_pin: currentPin, p_id: btn.dataset.del });
+            showToast('Diretta eliminata dal sito!');
+            await loadDashboardData();
+          } catch (err) {
+            showToast(err.message || 'Errore durante eliminazione', true);
+          }
+        });
+      });
+    }
+
+    async function loadDashboardData() {
+      const headers = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
+      const [cfgRes, livesRes] = await Promise.all([
+        fetch(`${SB_URL}/rest/v1/caffa_ebay_config?id=eq.default&select=channel_url,channel_label`, { headers }),
+        fetch(`${SB_URL}/rest/v1/caffa_ebay_lives?select=*&order=starts_at.desc`, { headers })
+      ]);
+
+      if (cfgRes.ok) {
+        const cfg = await cfgRes.json();
+        document.getElementById('channelUrlInput').value =
+          (Array.isArray(cfg) && cfg[0]?.channel_url) || 'https://www.ebay.it/usr/caffaorologi';
+      }
+
+      if (livesRes.ok) {
+        allLives = await livesRes.json();
+        renderLivesList();
+      }
+    }
+
+    async function unlockWithPin(pin, silent = false) {
+      const errEl = document.getElementById('loginError');
+      errEl.hidden = true;
+      try {
+        const ok = await sbRpc('caffa_verify_admin_pin', { p_pin: pin });
+        if (!ok) {
+          if (!silent) {
+            errEl.textContent = 'PIN errato. Riprova.';
+            errEl.hidden = false;
+          }
+          sessionStorage.removeItem(PIN_STORAGE_KEY);
+          return false;
+        }
+        currentPin = pin;
+        sessionStorage.setItem(PIN_STORAGE_KEY, pin);
+        document.getElementById('loginView').hidden = true;
+        document.getElementById('dashboardView').hidden = false;
+        document.getElementById('logoutBtn').hidden = false;
+        resetLiveForm();
+        await loadDashboardData();
+        return true;
+      } catch (err) {
+        if (!silent) {
+          errEl.textContent = 'Errore di connessione: ' + (err.message || 'riprova');
+          errEl.hidden = false;
+        }
+        return false;
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Verifica...';
+      await unlockWithPin(document.getElementById('pinInput').value.trim(), false);
+      btn.disabled = false;
+      btn.textContent = 'Accedi';
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      currentPin = '';
+      sessionStorage.removeItem(PIN_STORAGE_KEY);
+      document.getElementById('dashboardView').hidden = true;
+      document.getElementById('logoutBtn').hidden = true;
+      document.getElementById('loginView').hidden = false;
+      document.getElementById('pinInput').value = '';
+    });
+
+    document.getElementById('cancelEditBtn').addEventListener('click', resetLiveForm);
+
+    document.getElementById('liveForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('saveLiveBtn');
+      const liveId = document.getElementById('liveIdInput').value || null;
+      const title = document.getElementById('liveTitleInput').value.trim();
+      const startVal = document.getElementById('liveStartInput').value;
+      const duration = Number(document.getElementById('liveDurationInput').value) || 120;
+      const ebayUrl = document.getElementById('liveUrlInput').value.trim();
+      const notes = document.getElementById('liveNotesInput').value.trim();
+
+      if (!title || !startVal) {
+        showToast('Compila almeno titolo, data e ora.', true);
+        return;
+      }
+
+      const startsAtIso = new Date(startVal).toISOString();
+      btn.disabled = true;
+      try {
+        await sbRpc('caffa_upsert_ebay_live', {
+          p_pin: currentPin,
+          p_id: liveId,
+          p_title: title,
+          p_starts_at: startsAtIso,
+          p_duration_minutes: duration,
+          p_ebay_url: ebayUrl,
+          p_notes: notes
+        });
+        resetLiveForm();
+        await loadDashboardData();
+        showToast(liveId ? 'Diretta aggiornata subito su caffaorologi.com!' : 'Nuova diretta pubblicata subito su caffaorologi.com!');
+      } catch (err) {
+        showToast(err.message || 'Errore durante il salvataggio', true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('channelForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('saveChannelBtn');
+      const url = document.getElementById('channelUrlInput').value.trim();
+      btn.disabled = true;
+      try {
+        await sbRpc('caffa_update_ebay_channel', {
+          p_pin: currentPin,
+          p_channel_url: url,
+          p_channel_label: 'caffaorologi'
+        });
+        showToast('Link del canale eBay Live aggiornato su caffaorologi.com!');
+      } catch (err) {
+        showToast(err.message || 'Errore salvataggio link', true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Auto-login se già autenticato in questa sessione
+    (async () => {
+      const saved = sessionStorage.getItem(PIN_STORAGE_KEY);
+      if (saved) {
+        await unlockWithPin(saved, true);
+      }
+    })();
+  </script>
+</body>
+</html>

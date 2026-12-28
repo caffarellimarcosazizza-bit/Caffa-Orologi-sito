@@ -3453,3 +3453,348 @@ body.lume-mode .modal-photo-caption {
     border-width: 3.5px;
   }
 }
+
+/* ============================================================================
+   eBay Live Section (Luxury Dark + Gold + Live Red Pulse)
+   ============================================================================ */
+.nav-link-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--gold) !important;
+  font-weight: 600 !important;
+}
+
+.nav-live-dot,
+.ebay-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ff2e43;
+  box-shadow: 0 0 0 0 rgba(255, 46, 67, 0.7);
+  animation: ebayLivePulse 1.8s infinite;
+}
+
+@keyframes ebayLivePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 46, 67, 0.72);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(255, 46, 67, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 46, 67, 0);
+  }
+}
+
+.ebay-live-section {
+  background: radial-gradient(circle at 85% 15%, rgba(184, 146, 65, 0.14), transparent 48%),
+    linear-gradient(180deg, #0c0e13 0%, #12151d 100%);
+  color: #f5f5f7;
+  border-top: 1px solid rgba(184, 146, 65, 0.24);
+  border-bottom: 1px solid rgba(184, 146, 65, 0.24);
+}
+
+.ebay-live-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+
+.ebay-live-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 10px;
+}
+
+.ebay-live-header h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.ebay-live-sub {
+  max-width: 620px;
+  color: #b4bac7;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.ebay-live-channel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(184, 146, 65, 0.14);
+  color: var(--gold-light);
+  border: 1px solid rgba(229, 201, 133, 0.45);
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.22s ease;
+}
+
+.ebay-live-channel-btn:hover {
+  background: var(--gold);
+  color: #0e1015;
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.ebay-live-loading {
+  padding: 36px 20px;
+  text-align: center;
+  color: #9ba3b4;
+  font-size: 0.94rem;
+  border: 1px dashed rgba(229, 201, 133, 0.25);
+  border-radius: var(--radius-md);
+}
+
+.ebay-live-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 22px;
+}
+
+.ebay-live-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(229, 201, 133, 0.22);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.ebay-live-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(229, 201, 133, 0.55);
+}
+
+.ebay-live-card.is-live-now {
+  background: linear-gradient(145deg, rgba(255, 46, 67, 0.14), rgba(23, 26, 34, 0.94));
+  border-color: rgba(255, 46, 67, 0.65);
+  box-shadow: 0 20px 50px rgba(255, 46, 67, 0.18);
+}
+
+.ebay-live-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ebay-live-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(184, 146, 65, 0.16);
+  color: var(--gold-light);
+  border: 1px solid rgba(229, 201, 133, 0.35);
+}
+
+.ebay-live-card.is-live-now .ebay-live-status-pill {
+  background: #ff2e43;
+  color: #ffffff;
+  border-color: #ff2e43;
+}
+
+.ebay-live-card.is-live-now .ebay-live-dot {
+  background: #ffffff;
+}
+
+.ebay-live-date-chip {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #d6dbe6;
+}
+
+.ebay-live-title {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-top: 4px;
+}
+
+.ebay-live-notes {
+  font-size: 0.9rem;
+  color: #b4bac7;
+  line-height: 1.55;
+  margin-top: 6px;
+}
+
+.ebay-live-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ebay-live-cd-box {
+  background: rgba(10, 12, 16, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.ebay-live-cd-box strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ebay-live-cd-box span {
+  display: block;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8f98ab;
+  margin-top: 3px;
+}
+
+.ebay-live-now-banner {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 46, 67, 0.16);
+  border: 1px solid rgba(255, 46, 67, 0.42);
+  color: #ffd7dc;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ebay-live-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ebay-live-btn-primary {
+  flex: 1;
+  min-width: 170px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #0e1015;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.ebay-live-btn-primary:hover {
+  background: var(--gold-light);
+}
+
+.ebay-live-card.is-live-now .ebay-live-btn-primary {
+  background: #ff2e43;
+  color: #ffffff;
+}
+
+.ebay-live-card.is-live-now .ebay-live-btn-primary:hover {
+  background: #e11d32;
+}
+
+.ebay-live-btn-cal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e6ef;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ebay-live-btn-cal:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(229, 201, 133, 0.45);
+}
+
+.ebay-live-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 28px 30px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(229, 201, 133, 0.24);
+}
+
+.ebay-live-empty h3 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.ebay-live-empty p {
+  color: #b4bac7;
+  font-size: 0.92rem;
+  max-width: 580px;
+}
+
+.ebay-live-empty-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .ebay-live-header {
+    margin-bottom: 24px;
+  }
+
+  .ebay-live-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ebay-live-card {
+    padding: 20px 18px;
+  }
+
+  .ebay-live-empty {
+    padding: 22px 18px;
+  }
+}
